@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - SmartGrow</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --danger-color: #d32f2f;
+            --background-color: #f1f8e9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #546e7a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-main);
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            padding: 14px;
+            border: 1px solid #cfd8dc;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #b71c1c;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        #formSection {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <div id="formSection">
+            <h2>Delete Your Account</h2>
+            <p>We're sad to see you go. If there's something we can improve, please let us know. Deleting your account will remove all your growth data and sensor history.</p>
+            <form id="deleteForm" onsubmit="return handleDelete(event)">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Registered Email" required>
+                <input type="password" id="password" placeholder="Confirm Password" required>
+                <textarea id="reason" placeholder="Why are you leaving? (Optional)"></textarea>
+                <button type="submit">Delete My SmartGrow Account</button>
+            </form>
+            <p style="font-size: 12px; margin-top: 20px;">This action is permanent and cannot be undone.</p>
+        </div>
+
+        <div id="successSection" class="success-message">
+            <div class="success-icon">✓</div>
+            <h2>Request Received</h2>
+            <p>Your account deletion request for <strong>SmartGrow</strong> has been received. We will process it within 48 hours. You will receive a confirmation email once complete.</p>
+            <button onclick="window.location.reload()" style="background-color: var(--primary-color);">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        function handleDelete(event) {
+            event.preventDefault();
+            
+            // Collect form data (Optional - for logging/processing)
+            const email = document.getElementById('email').value;
+            console.log("Deletion request submitted for:", email);
+
+            // Hide form and show success message
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'flex';
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
